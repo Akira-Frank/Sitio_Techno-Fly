@@ -9,21 +9,21 @@ export default function Navbar() {
         <nav className="fixed top-0 w-full z-50 border-b border-slate-200/70 bg-white/80 backdrop-blur">
             <div className="h-1 w-full bg-[#0F5A59]"></div>
 
-            <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
 
                 <a
                     href="#"
-                    className="flex items-center transition hover:opacity-80"
+                    className="flex items-center transition hover:opacity-80 shrink-0"
                     aria-label="Techno-Fly (Home)"
                 >
                     <img
                         src={logoTechnoFly}
                         alt="Techno-Fly Ingenio Mexicano"
-                        className="h-[70px] w-auto object-contain py-1"
+                        className="h-12 sm:h-[70px] w-auto object-contain py-1"
                     />
                 </a>
 
-                <div className="hidden md:flex items-center gap-3 text-xs text-slate-500">
+                <div className="flex items-center gap-1.5 sm:gap-3 text-xs text-slate-500 shrink-0">
                     <button
                         type="button"
                         onClick={() => setLanguage("es")}
