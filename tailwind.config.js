@@ -5,11 +5,11 @@ export default {
     extend: {
       colors: {
         primary: "#0F172A",
-        accent: "#1D4ED8",    // (Ese azul brillante que tienes actualmente)
+        accent: "#0F5A59",
         muted: "#6B7280",
-        // Tienes que meter "techno" AQUÍ ADENTRO:
         techno: {
           dark: '#0F5A59',
+          mid: '#147A78',
           light: '#72BBA4',
         }
       },

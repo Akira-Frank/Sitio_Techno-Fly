@@ -287,5 +287,81 @@ export default {
         "Manual processes (Excel dependency)",
         "Disorganized growth",
         "Other"
+    ],
+
+    // NAV & FOOTER
+    nav_problem: "Problem",
+    nav_approach: "Approach",
+    nav_industries: "Industries",
+    nav_case: "Case Study",
+    nav_demos: "Demos",
+    nav_cta: "Assessment",
+    footer_tagline: "STRATEGIC DIGITAL ARCHITECTURE",
+    footer_desc:
+        "Technical boutique focused on digital architecture for mission-critical operations. We design structure, control, and sustainable evolution.",
+
+    // DIAGRAM
+    diagram_before_label: "WITHOUT ARCHITECTURE",
+    diagram_before_title: "Fragmented operation",
+    diagram_before_sub: "Silos, spreadsheets, and manual reconciliations",
+    diagram_after_label: "WITH TECHNO-FLY",
+    diagram_after_title: "Integrated architecture",
+    diagram_after_sub: "Contracts, event traceability, and analytics layer",
+
+    // CTA EXTRA
+    cta_session_note: "45-minute strategic session, no obligation.",
+    cta_form_sending: "Sending...",
+    cta_form_error: "Could not send your request. Please try again or email us directly.",
+    cta_form_notes: "Briefly describe your context (optional)",
+    cta_form_notes_placeholder: "E.g. We run 3 warehouses with ERP and spreadsheets out of sync...",
+    cta_form_success_sub: "We will review your context beforehand to make the most of our 45-minute session.",
+    cta_alt_contact: "Prefer to reach out directly?",
+
+    // DEMOS
+    demos_kicker: "INTERACTIVE ENVIRONMENTS",
+    demos_title: "Explore our architecture live",
+    demos_subtitle:
+        "Interactive sandboxes powered by mock data so you can see traceability, operational control, and real-time analytics in action.",
+    demos_badge: "INTERACTIVE DEMO • MOCK DATA",
+    demos_cta: "Launch demo",
+    demos_note:
+        "Lightweight sandbox environments: changes stay local to your browser and never touch production data.",
+    demos_items: [
+        {
+            id: "erp-1",
+            vertical: "LOGISTICS & ROUTES • RENO",
+            title: "TECHNO-FLY RENO — Logistics Control",
+            desc: "Multi-hub control tower with live route tracking on map, SLA dashboards, incident management, client portal, and real-time delivery simulation.",
+            highlights: [
+                "Interactive route map & live delivery simulation",
+                "SLA KPIs, incident tracking & multi-hub filtering",
+                "Client portal & instant Excel (.xlsx) export"
+            ],
+            href: "/demos/erp-1/"
+        },
+        {
+            id: "erp-2",
+            vertical: "AGROINDUSTRIAL • VAINILLA INSIGHTS",
+            title: "Vainilla Insights — Harvest & KPIs",
+            desc: "Agroindustrial harvest tracking, lot traceability, field incident logging, and key operational production indicators.",
+            highlights: [
+                "Harvest monitoring & lot-level traceability",
+                "Field incident tracking & resolution",
+                "Operational production reports & KPIs"
+            ],
+            href: "/demos/erp-2/"
+        },
+        {
+            id: "erp-3",
+            vertical: "MANUFACTURING • FORJA",
+            title: "TECHNO-FLY FORJA — Shop Floor & OEE",
+            desc: "Live production line monitoring, synchronized operator tablet, end-to-end lot genealogy, and real-time MES-to-ERP event bus.",
+            highlights: [
+                "Live OEE dashboard + simulated shop-floor tablet",
+                "Full lot traceability: raw material → quality → shipment",
+                "Scrap anomaly simulation & auditable event stream"
+            ],
+            href: "/demos/erp-3/"
+        }
     ]
 };

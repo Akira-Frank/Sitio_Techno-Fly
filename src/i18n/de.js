@@ -288,5 +288,81 @@ export default {
         "Manuelle Prozesse (Excel-Abhängigkeit)",
         "Ungeordnetes Wachstum",
         "Andere"
+    ],
+
+    // NAV & FOOTER
+    nav_problem: "Problem",
+    nav_approach: "Ansatz",
+    nav_industries: "Branchen",
+    nav_case: "Fallstudie",
+    nav_demos: "Demos",
+    nav_cta: "Diagnose",
+    footer_tagline: "STRATEGISCHE DIGITALE ARCHITEKTUR",
+    footer_desc:
+        "Technische Boutique für digitale Architektur in geschäftskritischen Abläufen. Wir entwerfen Struktur, Kontrolle und nachhaltige Evolution.",
+
+    // DIAGRAM
+    diagram_before_label: "OHNE ARCHITEKTUR",
+    diagram_before_title: "Fragmentierter Betrieb",
+    diagram_before_sub: "Silos, Excel und manuelle Abstimmungen",
+    diagram_after_label: "MIT TECHNO-FLY",
+    diagram_after_title: "Integrierte Architektur",
+    diagram_after_sub: "Verträge, Rückverfolgbarkeit und Analyseschicht",
+
+    // CTA EXTRA
+    cta_session_note: "45-minütige Strategiesitzung, unverbindlich.",
+    cta_form_sending: "Wird gesendet...",
+    cta_form_error: "Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie uns.",
+    cta_form_notes: "Beschreiben Sie kurz Ihren Kontext (optional)",
+    cta_form_notes_placeholder: "Z. B. 3 Lager mit ERP und Excel-Listen ohne Synchronisation...",
+    cta_form_success_sub: "Wir prüfen Ihren Kontext vorab, um die 45 Minuten optimal zu nutzen.",
+    cta_alt_contact: "Lieber direkt schreiben?",
+
+    // DEMOS
+    demos_kicker: "INTERAKTIVE UMGEBUNGEN",
+    demos_title: "Erleben Sie unsere Architektur live",
+    demos_subtitle:
+        "Interaktive Testumgebungen mit Beispieldaten (Mock), um Rückverfolgbarkeit, Kontrolle und Echtzeit-Analysen direkt zu erleben.",
+    demos_badge: "INTERAKTIVE DEMO • MOCK-DATEN",
+    demos_cta: "Demo öffnen",
+    demos_note:
+        "Leichtgewichtige Testumgebungen: Änderungen bleiben lokal in Ihrem Browser und betreffen keine echten Daten.",
+    demos_items: [
+        {
+            id: "erp-1",
+            vertical: "LOGISTIK & ROUTEN • RENO",
+            title: "TECHNO-FLY RENO — Logistik-Kontrolle",
+            desc: "Standortübergreifender Kontrollturm mit Routenverfolgung auf der Karte, SLA-Kennzahlen, Vorfallmanagement, Kundenportal und Live-Lieferungssimulation.",
+            highlights: [
+                "Interaktive Routenkarte & Live-Lieferungssimulation",
+                "SLA-KPIs, Vorfälle & Multi-Hub-Filterung",
+                "Kundenportal & direkter Excel-Export (.xlsx)"
+            ],
+            href: "/demos/erp-1/"
+        },
+        {
+            id: "erp-2",
+            vertical: "AGRARINDUSTRIE • VAINILLA INSIGHTS",
+            title: "Vainilla Insights — Ernte & Kennzahlen",
+            desc: "Agrarindustrielle Ernteverfolgung, Chargen-Rückverfolgbarkeit, Feldvorfall-Erfassung und operative Produktionskennzahlen.",
+            highlights: [
+                "Ernteüberwachung & Chargen-Rückverfolgbarkeit",
+                "Erfassung und Verfolgung von Feldvorfällen",
+                "Operative Produktionsberichte & KPIs"
+            ],
+            href: "/demos/erp-2/"
+        },
+        {
+            id: "erp-3",
+            vertical: "FERTIGUNG • FORJA",
+            title: "TECHNO-FLY FORJA — Werkhalle & OEE",
+            desc: "Live-Überwachung von Produktionslinien, synchronisiertes Bediener-Tablet, End-to-End-Chargenverfolgung und MES-ERP-Event-Bus.",
+            highlights: [
+                "Live-OEE-Dashboard + simuliertes Werkhallen-Tablet",
+                "Vollständige Rückverfolgbarkeit: Rohstoff → Qualität → Versand",
+                "Ausschuss-Anomalie-Simulation & prüfbarer Event-Stream"
+            ],
+            href: "/demos/erp-3/"
+        }
     ]
 };

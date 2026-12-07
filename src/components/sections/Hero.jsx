@@ -11,18 +11,18 @@ export default function Hero() {
         >
             {/* subtle technical grid */}
             <div className="pointer-events-none absolute inset-0 opacity-[0.10] [background-image:linear-gradient(to_right,rgba(255,255,255,0.18)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.18)_1px,transparent_1px)] [background-size:64px_64px]" />
-            <div className="pointer-events-none absolute -top-24 left-1/2 h-80 w-[42rem] -translate-x-1/2 rounded-full bg-blue-600/20 blur-3xl" />
+            <div className="pointer-events-none absolute -top-24 left-1/2 h-80 w-[42rem] -translate-x-1/2 rounded-full bg-techno-dark/35 blur-3xl" />
 
-            <div className="max-w-6xl mx-auto px-6 pt-32 pb-24 md:pt-40 md:pb-32">
+            <div className="max-w-6xl mx-auto px-6 pt-28 pb-24 md:pt-36 md:pb-32">
                 <div className="max-w-3xl">
-                    <p className="text-xs tracking-[0.22em] text-white/60">
+                    <p className="text-xs tracking-[0.22em] text-techno-light/90">
                         {t.hero_kicker}
                     </p>
 
-                    <h1 className="mt-5 text-5xl md:text-6xl font-semibold leading-[1.05] tracking-tight">
+                    <h1 className="mt-5 text-4xl sm:text-5xl md:text-6xl font-semibold leading-[1.08] tracking-tight">
                         {t.hero_title}
                         <br />
-                        <span className="text-blue-300 font-medium">
+                        <span className="text-techno-light font-medium">
                             {t.hero_title_highlight}
                         </span>
                     </h1>
