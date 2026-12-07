@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/demos/erp-2/:path*",
+      "destination": "/demos/erp-2/index.html"
+    }
+  ]
+}

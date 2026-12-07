@@ -1,0 +1,120 @@
+:root {
+    --brand-navy: #0f172a;
+    --brand-blue: #1e40af;
+    --brand-blue-light: #3b82f6;
+    --brand-orange: #f97316;
+    --brand-bg: #f8fafc;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--brand-bg);
+    color: #1e293b;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar limpio */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Transiciones ágiles */
+.view-panel {
+    display: none;
+    animation: fadeIn 0.2s ease-out;
+}
+.view-panel.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.kpi-card {
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+    border-color: #cbd5e1;
+}
+
+/* Navegación activa */
+.nav-tab {
+    transition: all 0.15s ease;
+}
+.nav-tab.active {
+    background-color: #eff6ff;
+    color: #1e40af;
+    border-color: #bfdbfe;
+    font-weight: 600;
+}
+
+/* Contenedor de mapa Leaflet */
+#mapRutas {
+    height: 490px;
+    width: 100%;
+    border-radius: 0.75rem;
+    z-index: 1;
+}
+
+.leaflet-popup-content-wrapper {
+    border-radius: 0.75rem !important;
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.18) !important;
+}
+
+/* Pulso en vivo */
+@keyframes pulseDot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.55; }
+}
+.pulse-dot {
+    animation: pulseDot 1.8s infinite;
+}
+
+/* Toast */
+#toastContainer {
+    position: fixed;
+    bottom: 1.25rem;
+    right: 1.25rem;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.toast-item {
+    animation: slideUp 0.22s ease-out;
+}
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Tour guiado */
+#renoTourCard {
+    animation: slideUp 0.22s ease-out;
+}
+
+.tour-highlight {
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.55), 0 0 0 7px rgba(249, 115, 22, 0.16) !important;
+    border-radius: 0.75rem;
+    transition: box-shadow 0.25s ease;
+}
