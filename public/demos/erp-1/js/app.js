@@ -146,7 +146,7 @@ function vincularEventos() {
         if (e.target.id === 'modalEvidencia') toggleModal('modalEvidencia', false);
     });
 
-    document.getElementById('btnContacto').addEventListener('click', () => toggleModal('modalContacto', true));
+    document.getElementById('btnContacto').addEventListener('click', () => { window.location.href = '/#contacto'; });
     document.getElementById('btnCerrarModalContacto').addEventListener('click', () => toggleModal('modalContacto', false));
     document.getElementById('modalContacto').addEventListener('click', (e) => {
         if (e.target.id === 'modalContacto') toggleModal('modalContacto', false);

@@ -1,4 +1,9 @@
 export default {
+    // META
+    meta_title: "Techno-Fly | Digitale Architektur für geschäftskritische Abläufe",
+    meta_description:
+        "Wir entwerfen digitale Strukturen, die Betrieb, Daten und Analysen für wachsende Logistik-, Industrie- und Agrarunternehmen integrieren.",
+
     // HERO
     hero_kicker: "OPERATIVE ARCHITEKTUR • KONTROLLE • RÜCKVERFOLGBARKEIT",
     hero_title: "Digitale Architektur,",

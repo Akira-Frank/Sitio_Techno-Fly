@@ -1,4 +1,9 @@
 export default {
+    // META
+    meta_title: "Techno-Fly | Digital Architecture for Mission-Critical Operations",
+    meta_description:
+        "We design structural digital architecture integrating systems, data, and applied analytics for growing industrial and logistics companies.",
+
     // HERO
     hero_kicker: "OPERATIONAL ARCHITECTURE • CONTROL • TRACEABILITY",
     hero_title: "Digital Architecture",

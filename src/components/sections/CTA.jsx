@@ -1,46 +1,55 @@
 import { useContext, useState } from "react";
 import { LanguageContext } from "../../context/LanguageContext";
+import { CONTACT_EMAIL, FORM_ENDPOINT } from "../../config/site";
 
 export default function CTA() {
-    const { t } = useContext(LanguageContext);
+    const { t, language } = useContext(LanguageContext);
     const [isSubmitted, setIsSubmitted] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [errorMessage, setErrorMessage] = useState("");
     const [selectedChallenge, setSelectedChallenge] = useState("");
 
-    // TODO: Reemplaza "TU_ID_AQUI" con el ID real de Formspree o tu endpoint /api/contact.php
-    const FORMSPREE_ENDPOINT = "https://formspree.io/f/TU_ID_AQUI";
-
     const handleSubmit = async (e) => {
         e.preventDefault();
-        setIsSubmitting(true);
         setErrorMessage("");
 
         const formData = new FormData(e.target);
 
+        // Anti-spam: el campo oculto "_gotcha" solo lo llenan los bots.
+        if (formData.get("_gotcha")) {
+            setIsSubmitted(true);
+            return;
+        }
+
+        // Sin endpoint configurado: nunca simular éxito en producción.
+        if (!FORM_ENDPOINT) {
+            if (import.meta.env.DEV) {
+                console.warn("FORM_ENDPOINT vacío (src/config/site.js): éxito simulado solo en desarrollo.");
+                setIsSubmitted(true);
+            } else {
+                setErrorMessage(t.cta_form_error);
+            }
+            return;
+        }
+
+        formData.append("_subject", "Solicitud de diagnóstico — Techno-Fly");
+        formData.append("language", language);
+        setIsSubmitting(true);
+
         try {
-            const response = await fetch(FORMSPREE_ENDPOINT, {
+            const response = await fetch(FORM_ENDPOINT, {
                 method: "POST",
                 body: formData,
-                headers: {
-                    Accept: "application/json",
-                },
+                headers: { Accept: "application/json" },
             });
 
             if (response.ok) {
-                setIsSubmitted(true);
-            } else if (FORMSPREE_ENDPOINT.includes("TU_ID_AQUI")) {
-                // Simulación en entorno de prueba mientras se configura el endpoint real
                 setIsSubmitted(true);
             } else {
                 setErrorMessage(t.cta_form_error);
             }
         } catch {
-            if (FORMSPREE_ENDPOINT.includes("TU_ID_AQUI")) {
-                setIsSubmitted(true);
-            } else {
-                setErrorMessage(t.cta_form_error);
-            }
+            setErrorMessage(t.cta_form_error);
         } finally {
             setIsSubmitting(false);
         }
@@ -74,10 +83,10 @@ export default function CTA() {
                         <div className="mt-8 pt-6 border-t border-slate-800/80 text-sm text-white/55">
                             <p>{t.cta_alt_contact}</p>
                             <a
-                                href="mailto:contacto@techno-fly.com.mx"
+                                href={`mailto:${CONTACT_EMAIL}`}
                                 className="mt-2 inline-flex items-center gap-2 text-techno-light hover:underline font-medium"
                             >
-                                contacto@techno-fly.com.mx
+                                {CONTACT_EMAIL}
                             </a>
                         </div>
                     </div>
@@ -100,6 +109,14 @@ export default function CTA() {
                             </div>
                         ) : (
                             <form onSubmit={handleSubmit} className="space-y-5">
+                                <input
+                                    type="text"
+                                    name="_gotcha"
+                                    tabIndex={-1}
+                                    autoComplete="off"
+                                    aria-hidden="true"
+                                    style={{ display: "none" }}
+                                />
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div className="space-y-1.5">
                                         <label htmlFor="name" className="block text-xs font-medium text-slate-300">
@@ -183,7 +200,10 @@ export default function CTA() {
 
                                 {errorMessage && (
                                     <p className="text-xs text-rose-400 bg-rose-500/10 border border-rose-500/20 rounded-lg px-3.5 py-2.5">
-                                        {errorMessage}
+                                        {errorMessage}{" "}
+                                        <a href={`mailto:${CONTACT_EMAIL}`} className="underline font-medium">
+                                            {CONTACT_EMAIL}
+                                        </a>
                                     </p>
                                 )}
 

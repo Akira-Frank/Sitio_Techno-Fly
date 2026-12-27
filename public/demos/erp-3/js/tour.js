@@ -2,45 +2,24 @@
     const STEPS = [
         {
             view: "piso",
-            target: null,
-            badge: "PASO 1 DE 6",
-            title: "Bienvenido a TECHNO-FLY FORJA",
-            text: "En 1 minuto verás cómo conectar piso de producción (MES), calidad, trazabilidad de lote y ERP en tiempo real sin depender de Excel."
-        },
-        {
-            view: "piso",
             target: "#panelOperador",
-            badge: "PASO 2 DE 6",
-            title: "Tablet del Operador sincronizada",
-            text: "Prueba registrar producción OK, reportar scrap o un paro desde la terminal oscura de la derecha: el OEE, las líneas y el bus de eventos reaccionan al instante."
+            badge: "PASO 1 DE 3",
+            title: "Terminal del operador conectada",
+            text: "Esta terminal simula la tablet en planta. Registra producción OK, scrap o un paro y observa cómo reaccionan las líneas al instante."
         },
         {
             view: "piso",
-            target: "#btnSimularAnomalia",
-            badge: "PASO 3 DE 6",
-            title: "Detección predictiva de anomalías",
-            text: "Haz clic en «▶ Simular anomalía en línea» para disparar un pico de merma y observar cómo la arquitectura alerta antes de perder el lote completo."
+            target: "#linesGrid",
+            badge: "PASO 2 DE 3",
+            title: "Piso y OEE en tiempo real",
+            text: "Cada acción recalcula OEE, disponibilidad y avance sin hojas de cálculo. También puedes disparar una anomalía arriba."
         },
         {
             view: "trazabilidad",
             target: "#lotChain",
-            badge: "PASO 4 DE 6",
-            title: "Trazabilidad de lote de punta a punta",
-            text: "Selecciona cualquier lote terminado para rastrear su proveedor de materia prima, parámetros de máquina, dictamen de calidad y orden de embarque."
-        },
-        {
-            view: "calidad",
-            target: "#view-calidad",
-            badge: "PASO 5 DE 6",
-            title: "Calidad, paros y Pareto",
-            text: "Resuelve alertas de calidad o paros de línea en 1 clic con auditoría automática y revisa el Pareto de causas para atacar los cuellos de botella reales."
-        },
-        {
-            view: "eventos",
-            target: "#eventStream",
-            badge: "PASO 6 DE 6",
-            title: "Arquitectura orientada a eventos",
-            text: "Cada acción en planta genera un evento estructurado e inmutable entre PLC/MES, Calidad y ERP. Así se elimina la captura doble y los reportes tardíos."
+            badge: "PASO 3 DE 3",
+            title: "Trazabilidad completa por lote",
+            text: "Rastrea cualquier lote desde materia prima hasta embarque. En «Más ▾» encuentras Calidad/Paros y el Bus de Eventos."
         }
     ];
 
@@ -82,7 +61,7 @@
         card.setAttribute("role", "dialog");
         card.setAttribute("aria-label", "Recorrido guiado FORJA");
         card.className =
-            "fixed right-3 bottom-3 sm:right-6 sm:bottom-6 w-[calc(100%-1.5rem)] sm:w-[390px] bg-white rounded-2xl shadow-2xl border border-slate-200 border-t-4 border-t-[#0F5A59] z-[9998] hidden overflow-hidden";
+            "fixed left-3 top-28 sm:top-auto sm:left-6 sm:bottom-6 w-[calc(100%-1.5rem)] sm:w-[380px] bg-white rounded-2xl shadow-2xl border border-slate-200 border-t-4 border-t-[#0F5A59] z-[9998] hidden overflow-hidden";
 
         card.innerHTML = `
             <div class="p-5">

@@ -31,17 +31,23 @@ export default function LanguageProvider({ children }) {
         }
     }, [language]);
 
-    useEffect(() => {
-        if (language === "en") document.documentElement.lang = "en";
-        else if (language === "de") document.documentElement.lang = "de";
-        else document.documentElement.lang = "es-MX";
-    }, [language]);
-
     const t = useMemo(() => {
         if (language === "en") return en;
         if (language === "de") return de;
         return es;
     }, [language]);
+
+    useEffect(() => {
+        if (language === "en") document.documentElement.lang = "en";
+        else if (language === "de") document.documentElement.lang = "de";
+        else document.documentElement.lang = "es-MX";
+
+        if (t.meta_title) document.title = t.meta_title;
+        const desc = document.querySelector('meta[name="description"]');
+        if (desc && t.meta_description) {
+            desc.setAttribute("content", t.meta_description);
+        }
+    }, [language, t]);
 
     const value = useMemo(
         () => ({ language, setLanguage, t }),

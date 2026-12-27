@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RENO Logistics | Demo Interactiva Comercial</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="css/tailwind.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -18,6 +19,8 @@
     <div class="bg-slate-900 text-white text-xs py-2 px-4 border-b border-slate-800">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
+                <a href="/" class="text-slate-300 hover:text-white font-medium transition">← Techno-Fly</a>
+                <span class="text-slate-600">|</span>
                 <span class="inline-block w-2 h-2 rounded-full bg-orange-500 pulse-dot"></span>
                 <span class="font-medium text-slate-200">Demo Interactiva Comercial</span>
                 <span class="hidden sm:inline text-slate-400">• Datos simulados en vivo sin necesidad de servidor</span>
@@ -31,7 +34,7 @@
                     Reiniciar datos
                 </button>
                 <button id="btnContacto" class="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-3 py-1 rounded-md transition">
-                    Solicitar demo personalizada
+                    Solicitar diagnóstico
                 </button>
             </div>
         </div>
@@ -64,6 +67,9 @@
                     <option value="DIRECTA">CDMX Recolección Directa</option>
                 </select>
 
+                <button id="btnMasOpciones" type="button" class="text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 border border-slate-300 bg-slate-50 rounded-lg px-3 py-2 transition">⚙ Más opciones</button>
+
+                <div id="opcionesAvanzadas" class="hidden items-center gap-2.5">
                 <div class="inline-flex rounded-lg border border-slate-300 bg-slate-50 p-0.5 text-xs font-medium" id="periodoGroup">
                     <button data-periodo="DIA" class="periodo-btn px-2.5 py-1.5 rounded-md bg-blue-700 text-white">Día</button>
                     <button data-periodo="SEMANA" class="periodo-btn px-2.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900">Semana</button>
@@ -73,6 +79,7 @@
                 <button id="btnExportExcel" class="inline-flex items-center gap-1.5 bg-blue-800 hover:bg-blue-900 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg shadow-sm transition">
                     <span>⬇ Excel (.xlsx)</span>
                 </button>
+                </div>
             </div>
         </div>
 
@@ -85,6 +92,10 @@
                 <button data-view="rutas" class="nav-tab text-xs sm:text-sm px-3.5 py-2 rounded-lg border border-transparent text-slate-600 hover:bg-slate-100 whitespace-nowrap">
                     🗺️ Seguimiento de Rutas
                 </button>
+                <button id="btnMasVistas" type="button" class="relative text-xs sm:text-sm px-3.5 py-2 rounded-lg border border-dashed border-slate-300 text-slate-500 hover:bg-slate-100 whitespace-nowrap">
+                    Más ▾<span id="dotMasVistas" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-orange-500"></span>
+                </button>
+                <span id="vistasExtra" class="hidden items-center gap-1.5">
                 <button data-view="incidencias" class="nav-tab text-xs sm:text-sm px-3.5 py-2 rounded-lg border border-transparent text-slate-600 hover:bg-slate-100 whitespace-nowrap flex items-center gap-1.5">
                     <span>⚠️ Incidencias</span>
                     <span id="badgeIncidenciasNav" class="bg-orange-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">3</span>
@@ -92,9 +103,10 @@
                 <button data-view="portal" class="nav-tab text-xs sm:text-sm px-3.5 py-2 rounded-lg border border-transparent text-slate-600 hover:bg-slate-100 whitespace-nowrap">
                     🏢 Portal Cliente
                 </button>
+                </span>
             </nav>
 
-            <button id="btnSimularAvance" class="hidden md:inline-flex items-center gap-1.5 text-xs font-semibold text-orange-600 bg-orange-50 hover:bg-orange-100 border border-orange-200 px-3 py-1.5 rounded-lg transition whitespace-nowrap">
+            <button id="btnSimularAvance" class="hidden items-center gap-1.5 text-xs font-semibold text-orange-600 bg-orange-50 hover:bg-orange-100 border border-orange-200 px-3 py-1.5 rounded-lg transition whitespace-nowrap">
                 ▶ Simular entrega en vivo
             </button>
         </div>
@@ -204,7 +216,7 @@
                         <h2 class="text-sm font-bold text-slate-900">Detalle Operativo de Envíos</h2>
                         <p class="text-xs text-slate-500">Haz clic en cualquier evidencia para ver la fotografía de respaldo</p>
                     </div>
-                    <input id="inputBuscarTabla" type="text" placeholder="Buscar guía, cliente o producto..." class="text-xs sm:text-sm border border-slate-300 rounded-lg px-3 py-1.5 w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                    <input id="inputBuscarTabla" type="text" hidden placeholder="Buscar guía, cliente o producto..." class="text-xs sm:text-sm border border-slate-300 rounded-lg px-3 py-1.5 w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-blue-600">
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse text-xs sm:text-sm">
@@ -235,7 +247,7 @@
                     <p class="text-xs text-slate-500">Selecciona una unidad para enfocar su recorrido, estatus de entregas y kilometraje</p>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button id="btnSimularAvanceRutas" class="bg-orange-500 hover:bg-orange-600 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition shadow-sm">
+                    <button id="btnSimularAvanceRutas" class="hidden bg-orange-500 hover:bg-orange-600 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition shadow-sm">
                         ▶ Simular avance de entrega
                     </button>
                 </div>
@@ -377,6 +389,7 @@
     <script src="js/mockData.js"></script>
     <script src="js/app.js"></script>
     <script src="js/driverApp.js"></script>
+    <script src="js/simple.js"></script>
     <script src="js/tour.js"></script>
 </body>
 </html>

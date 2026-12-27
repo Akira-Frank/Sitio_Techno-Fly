@@ -1,4 +1,9 @@
 export default {
+    // META
+    meta_title: "Techno-Fly | Arquitectura Digital para Operaciones Críticas en México",
+    meta_description:
+        "Diseñamos arquitectura digital estructural para empresas logísticas, industriales y agroindustriales en crecimiento en México.",
+
     // HERO (MX middle market)
     hero_kicker: "ARQUITECTURA OPERATIVA • CONTROL • TRAZABILIDAD",
     hero_title: "Arquitectura Digital",

@@ -3,53 +3,25 @@
 
     const STEPS = [
         {
-            view: "indicadores",
-            target: null,
-            badge: "PASO 1 DE 7",
-            title: "Bienvenido a TECHNO-FLY RENO",
-            text: "En 1 minuto verás cómo operar una torre de control logística multi-sede con trazabilidad en tiempo real. Todos los datos son simulados en tu navegador."
+            view: "rutas",
+            target: "#appChofer",
+            badge: "PASO 1 DE 3",
+            title: "La app del chofer",
+            text: "Este celular simula la app del operador en ruta. Toca «Confirmar entrega» o «Cliente ausente»: no necesitas instalar nada."
         },
         {
-            view: "indicadores",
-            target: "#selectSede",
-            badge: "PASO 2 DE 7",
-            title: "Filtros por sede, periodo y Excel",
-            text: "Cambia entre Nacional, Hub Monterrey, Hub Guadalajara o CDMX, ajusta el periodo (Día/Semana/Mes) y descarga reportes reales en formato Excel (.xlsx)."
+            view: "rutas",
+            target: "#mapRutas",
+            badge: "PASO 2 DE 3",
+            title: "El mapa responde al instante",
+            text: "Cada acción del celular actualiza las paradas y el mapa de la ruta en vivo, sin llamadas ni hojas de cálculo."
         },
         {
             view: "indicadores",
             target: "#view-indicadores",
-            badge: "PASO 3 DE 7",
-            title: "Reportes e indicadores SLA",
-            text: "Monitorea entregas completadas, cumplimiento SLA en primer intento, incidencias activas y desempeño operativo sin depender de hojas manuales."
-        },
-        {
-            view: "rutas",
-            target: "#btnSimularAvance",
-            badge: "PASO 4 DE 7",
-            title: "Seguimiento de rutas en vivo",
-            text: "Visualiza las unidades y entregas sobre el mapa interactivo. Prueba el botón «▶ Simular entrega en vivo» para ver cómo se actualizan KPIs y rutas al instante."
-        },
-        {
-            view: "rutas",
-            target: "#appChofer",
-            badge: "PASO 5 DE 7",
-            title: "App del Chofer conectada",
-            text: "El celular de la izquierda simula la app del operador. Confirma una entrega o reporta un cliente ausente y verás cómo el mapa, los KPIs, las incidencias y el portal cliente se actualizan al instante."
-        },
-        {
-            view: "incidencias",
-            target: "#view-incidencias",
-            badge: "PASO 6 DE 7",
-            title: "Gestión de incidencias",
-            text: "Detecta desviaciones, direcciones incorrectas o entregas fallidas con seguimiento estructurado para reducir segundos intentos y merma operativa."
-        },
-        {
-            view: "portal",
-            target: "#view-portal",
-            badge: "PASO 7 DE 7",
-            title: "Portal Cliente con evidencia",
-            text: "Ofrece a tus clientes visibilidad directa de sus entregas exitosas, evidencia fotográfica geolocalizada y estatus de reintentos sin llamadas manuales."
+            badge: "PASO 3 DE 3",
+            title: "Y la gerencia lo ve en sus indicadores",
+            text: "Entregas, SLA e incidencias se recalculan solos. En «Más» encuentras Incidencias y el Portal Cliente."
         }
     ];
 
@@ -91,7 +63,7 @@
         card.setAttribute("role", "dialog");
         card.setAttribute("aria-label", "Recorrido guiado RENO");
         card.className =
-            "fixed right-3 bottom-3 sm:right-6 sm:bottom-6 w-[calc(100%-1.5rem)] sm:w-[390px] bg-white rounded-2xl shadow-2xl border border-slate-200 border-t-4 border-t-orange-500 z-[9998] hidden overflow-hidden";
+            "fixed right-3 top-28 sm:top-auto sm:right-6 sm:bottom-6 w-[calc(100%-1.5rem)] sm:w-[390px] bg-white rounded-2xl shadow-2xl border border-slate-200 border-t-4 border-t-orange-500 z-[9998] hidden overflow-hidden";
 
         card.innerHTML = `
             <div class="p-5">
@@ -145,11 +117,16 @@
         const step = STEPS[currentStep];
 
         switchView(step.view);
-        if (step.target === "#appChofer") {
+        let target = step.target;
+        if (target === "#appChofer") {
             const fab = document.getElementById("appChoferFab");
-            if (fab && !fab.classList.contains("hidden")) fab.click();
+            if (window.innerWidth >= 640) {
+                if (fab && !fab.classList.contains("hidden")) fab.click();
+            } else {
+                target = "#appChoferFab";
+            }
         }
-        setTimeout(() => applyHighlight(step.target), 120);
+        setTimeout(() => applyHighlight(target), 120);
 
         card.querySelector("#tourBadge").textContent = step.badge;
         card.querySelector("#tourTitle").textContent = step.title;
